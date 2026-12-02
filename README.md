@@ -91,3 +91,67 @@ value there changes the whole app. Some text and icons still use
   Dart and edited the platform files separately.
 - **Controller cleanup.** The `PageController` was never disposed. I added a
   `dispose()` method in `_HomeScreenState`.
+
+## Lab Activity 3: Discussion
+
+### Question
+
+Laboratory Discussion: Discuss how you integrate the widgets to another
+screen. What are the challenges that you have encountered and how you
+addressed it?
+
+### Answer
+
+I kept every reusable piece of UI in `lib/widgets/` and let the screens in
+`lib/screens/` import and compose them. The widgets are plain, mostly
+`StatelessWidget` classes with required parameters, so a screen passes its own
+data and the widget stays the same.
+
+- `CustomText` is the base text style of the whole app. `PostCard`,
+  `NotificationWidget` (now the notification row in
+  `notification_screen.dart`), `CustomInfo`, and the screens themselves use it
+  for every label, so all text shares one font and color scheme from
+  `constants.dart`.
+- `PostCard` is the post card used by `NewsfeedScreen` inside a
+  `ListView.builder`, and also reused on `ProfileScreen` for the user's own
+  posts. Because it takes `userName`, `postContent`, `date`, `numOfLikes`,
+  `avatarImage`, and `imagePath` as parameters, both screens can feed it
+  different data without duplicating the layout.
+- `CustomButton` is the outlined/filled button used on the profile page for
+  actions like Edit Profile. It accepts `buttonType`, `buttonName`,
+  `fontColor`, `outlineColor`, and `onPressed`, so the same widget serves both
+  button styles.
+- `CustomInfo` is the ListTile-style row used on the profile page for the
+  About details (works at, studied at, and so on). Its optional `avatarImage`
+  hides the avatar when no image is given.
+- `AppImage` (declared in `constants.dart` together with `AppColors`) loads a
+  local asset image with a fixed size and an icon fallback, so a missing file
+  shows an icon instead of a crash or a blank box. The notification rows use
+  it for the sender avatars.
+
+The screens themselves are also composed together: `HomeScreen` holds the
+AppBar, the `PageView`, and the `BottomNavigationBar`, and each tab body is a
+separate screen widget (`NewsfeedScreen`, `NotificationScreen`,
+`ProfileScreen`). This keeps `home_screen.dart` small; it only wires things
+together.
+
+### Challenges and how I addressed them
+
+- **Wrong argument names.** After renaming `NewsfeedCard` to `PostCard`, the
+  caller in `newsfeed_screen.dart` still used `author`, `content`, and
+  `profileImage`, which broke `flutter analyze`. I treated the widget's
+  constructor as the source of truth and renamed the arguments at the call
+  site (`userName`, `postContent`, `avatarImage`) instead of editing the
+  widget.
+- **Stale test.** `test/widget_test.dart` still referenced a `MyApp` class
+  that no longer existed, so `flutter test` failed to compile. I rewrote it
+  to pump the real `MainApp` and assert that a post author renders.
+- **Hardcoded images.** The card used to load `iron_man.jpg` for every
+  profile. I made `avatarImage` and `imagePath` optional parameters with a
+  placeholder when missing, so each screen passes its own image.
+- **Network images for the profile.** The profile page loaded its avatar and
+  cover from the internet, which fails offline. I plan to replace them with
+  local assets from `assets/images/`, the same way the newsfeed does.
+- **Keeping sizes consistent.** Different screens used different text sizes
+  and radii. I funneled styling through `CustomText` and the constants file
+  so changing one value updates every screen that uses the widget.

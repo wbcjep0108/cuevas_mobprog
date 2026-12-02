@@ -15,7 +15,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
   int _selectedIndex = 0;
 
-  static const List<String> _titles = [appName, 'Notifications', 'Profile'];
+  static const List<String> _titles = [appName, 'Notifications', profileName];
 
   @override
   void dispose() {
@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
             fontFamily: 'Klavika',
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            color: _selectedIndex == 0 ? fbPrimary : fbDarkPrimary,
+            color: fbPrimary,
           ),
         ),
       ),
