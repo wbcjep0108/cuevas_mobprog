@@ -1,6 +1,7 @@
 // lib/widgets/post_card.dart
 import 'package:flutter/material.dart';
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 class PostCard extends StatelessWidget {
@@ -25,8 +26,22 @@ class PostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
+      child: InkWell(
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => DetailScreen(
+              userName: userName,
+              postContent: postContent,
+              date: date,
+              numOfLikes: numOfLikes,
+              imageUrl: imagePath ?? '',
+              profileImageUrl: avatarImage ?? '',
+            ),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -77,24 +92,38 @@ class PostCard extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 8),
+            const Divider(height: 1),
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                const Icon(
-                  Icons.thumb_up_alt_outlined,
-                  size: 16,
-                  color: fbDarkPrimary,
-                ),
-                const SizedBox(width: 4),
-                CustomText(
-                  text: '$numOfLikes likes',
-                  fontSize: 12,
-                  color: Colors.grey,
-                ),
+                _PostAction(icon: Icons.thumb_up_alt_outlined, label: '$numOfLikes'),
+                const _PostAction(icon: Icons.comment_outlined, label: 'Comment'),
+                const _PostAction(icon: Icons.share_outlined, label: 'Share'),
               ],
             ),
           ],
         ),
+        ),
       ),
     );
   }
+}
+
+class _PostAction extends StatelessWidget {
+  const _PostAction({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    child: Row(
+      children: [
+        Icon(icon, size: 17, color: fbDarkPrimary),
+        const SizedBox(width: 6),
+        Text(label, style: const TextStyle(color: fbDarkPrimary, fontSize: 12)),
+      ],
+    ),
+  );
 }

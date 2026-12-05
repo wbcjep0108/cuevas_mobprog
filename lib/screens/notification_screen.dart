@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../constants.dart';
 import '../widgets/custom_text.dart';
+import 'newsfeed_screen.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -35,10 +36,15 @@ class NotificationScreen extends StatelessWidget {
       separatorBuilder: (context, index) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final item = _notifications[index];
+        final matchingPost = posts.cast<Post?>().firstWhere(
+          (post) => post!.userName.toLowerCase() == item['name']!.toLowerCase(),
+          orElse: () => null,
+        );
+        final avatarPath = matchingPost?.profileImage ?? item['avatar'];
         return ListTile(
           leading: ClipOval(
             child: AppImage(
-              path: item['avatar']!,
+              path: avatarPath,
               width: 44,
               height: 44,
               fallbackIcon: Icons.person,

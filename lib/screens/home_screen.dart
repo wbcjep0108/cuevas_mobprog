@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
             fontFamily: 'Klavika',
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            color: fbPrimary,
+          color: fbDarkPrimary,
           ),
         ),
       ),
@@ -54,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onTap,
-        selectedItemColor: fbPrimary,
+        selectedItemColor: fbDarkPrimary,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(

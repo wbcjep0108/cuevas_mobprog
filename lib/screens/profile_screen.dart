@@ -20,8 +20,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       length: 3,
       child: Container(
         color: Colors.white,
-        child: SingleChildScrollView(
-          child: Column(
+        child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Stack(
@@ -78,7 +77,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: 'Wilhem Bruce Cuevas',
+                      text: profileName,
                       fontSize: ScreenUtil().setSp(15),
                       color: fbDarkPrimary,
                       fontWeight: FontWeight.bold,
@@ -122,7 +121,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ],
                     ),
                     SizedBox(height: ScreenUtil().setHeight(10)),
-                    Row(
+                      Row(
                       children: [
                         CustomButton(
                           buttonName: "Follow",
@@ -170,19 +169,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ],
               ),
-              SizedBox(
-                height: ScreenUtil().setHeight(2000),
-                child: TabBarView(children: [_posts(), _about(), _photos()]),
-              ),
+              Expanded(child: TabBarView(children: [_posts(), _about(), _photos()])),
             ],
-          ),
         ),
       ),
     );
   }
 
   Widget _posts() {
-    return Column(
+    return ListView(
+      padding: EdgeInsets.zero,
       children: [
         PostCard(
           userName: 'Wilhem Bruce Cuevas',
@@ -210,22 +206,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _about() {
-    return Column(
+    return ListView(
+      padding: EdgeInsets.zero,
       children: [
         CustomInfo(
           name: 'Works',
           post: 'Claude Maximus',
           description: 'Ruler of the AI universe',
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Education',
           post: 'Bachelors of Science in Information Technology with specialization in Mobile and Web Application',
           description: 'Studied at National University',
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Hobbies',
           post: 'Vibe code',
           description: 'Passionate about creating innovation',
+          atProfiles: true,
         ),
       ],
     );
@@ -239,34 +239,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
       mainAxisSpacing: 10,
       crossAxisCount: 2,
       children: <Widget>[
-        Image.network(
-          'https://picsum.photos/seed/photo1/200/300',
-          fit: BoxFit.cover,
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[100],
-          child: Image.network(
-            'https://picsum.photos/seed/photo2/200/300',
-            fit: BoxFit.cover,
+        for (final image in [
+          'assets/images/batman.jpg',
+          'assets/images/capt.jpg',
+          'assets/images/iron_man.jpg',
+          'assets/images/kuromi.jpg',
+        ])
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: AppImage(path: image, fit: BoxFit.cover),
           ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[200],
-          child: Image.network(
-            'https://picsum.photos/seed/photo3/200/300',
-            fit: BoxFit.cover,
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[300],
-          child: Image.network(
-            'https://picsum.photos/seed/photo4/200/300',
-            fit: BoxFit.cover,
-          ),
-        ),
       ],
     );
   }
